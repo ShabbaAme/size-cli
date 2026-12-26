@@ -80,9 +80,12 @@ jobs:
         run: |
           docker pull "$IMAGE"
           docker run -d --name size-service -p 127.0.0.1:8080:8080 "$IMAGE"
-          trap 'docker rm -f size-service' EXIT
-          curl --fail --silent --show-error --retry 10 --retry-connrefused \
-            http://127.0.0.1:8080/health
+          trap 'docker rm -f size-service >/dev/null' EXIT
+          if ! curl --fail --silent --show-error --retry 10 --retry-delay 1 \
+            --retry-all-errors --max-time 2 http://127.0.0.1:8080/health; then
+            docker logs size-service
+            exit 1
+          fi
           result=$(curl --fail --silent --show-error 'http://127.0.0.1:8080/format?bytes=1536')
           echo "Conversion result: $result"
           test "$result" = '1.5 KiB'

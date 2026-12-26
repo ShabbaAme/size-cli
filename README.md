@@ -18,8 +18,8 @@ go build -o size-cli .
 ### Скачать и запустить опубликованный образ
 
 ```sh
-docker pull ghcr.io/shabbaame/size-service:v1.0.0
-docker run --rm --name size-service -p 127.0.0.1:8080:8080 ghcr.io/shabbaame/size-service:v1.0.0
+docker pull ghcr.io/shabbaame/size-service:v1.0.1
+docker run --rm --name size-service -p 127.0.0.1:8080:8080 ghcr.io/shabbaame/size-service:v1.0.1
 ```
 
 В другом терминале:
